@@ -92,7 +92,11 @@ final class Factory
             return $value;
         }
 
-        return $value === '' ? [] : [$value];
+        if ($value === '') {
+            return [];
+        }
+
+        return [$value];
     }
 
     /**

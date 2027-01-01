@@ -33,11 +33,16 @@ final class ExcludeIterator extends RecursiveFilterIterator
      * Matches a path component that begins with a dot, capturing the separator
      * that follows it (empty when the component is the last one).
      *
-     * On Windows, both '\' and '/' separate path components and realpath()
-     * returns '\'. On other operating systems, '\' is a legal character in a
-     * file name and must therefore not be treated as a separator.
+     * '\' is a legal character in a file name on operating systems other than
+     * Windows and must therefore not be treated as a separator.
      */
-    private const string HIDDEN_COMPONENT_PATTERN = DIRECTORY_SEPARATOR === '\\' ? '=[\\\\/]\.[^\\\\/]*([\\\\/]|$)=' : '=/\.[^/]*(/|$)=';
+    private const string HIDDEN_COMPONENT_PATTERN = '=/\.[^/]*(/|$)=';
+
+    /**
+     * Same as above, but for Windows, where both '\' and '/' separate path
+     * components and realpath() returns '\'.
+     */
+    private const string HIDDEN_COMPONENT_PATTERN_WINDOWS = '=[\\\\/]\.[^\\\\/]*([\\\\/]|$)=';
     private string $basePath;
 
     /**
@@ -120,7 +125,13 @@ final class ExcludeIterator extends RecursiveFilterIterator
             $path = substr($path, strlen($this->basePath));
         }
 
-        if (preg_match(self::HIDDEN_COMPONENT_PATTERN, $path, $matches) !== 1) {
+        $pattern = self::HIDDEN_COMPONENT_PATTERN;
+
+        if (DIRECTORY_SEPARATOR === '\\') {
+            $pattern = self::HIDDEN_COMPONENT_PATTERN_WINDOWS; // @codeCoverageIgnore
+        }
+
+        if (preg_match($pattern, $path, $matches) !== 1) {
             return false;
         }
 
