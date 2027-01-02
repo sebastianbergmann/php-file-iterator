@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. This project adheres to [Semantic Versioning](http://semver.org/).
 
+## [8.0.0] - 2027-02-05
+
+### Removed
+
+* This component is no longer supported on PHP 8.4
+
 ## [7.0.2] - 2026-08-25
 
 ### Fixed
@@ -218,6 +224,7 @@ No changes
 
 * [#23](https://github.com/sebastianbergmann/php-file-iterator/pull/23): Added support for wildcards (glob) in exclude
 
+[8.0.0]: https://github.com/sebastianbergmann/php-file-iterator/compare/7.0...main
 [7.0.2]: https://github.com/sebastianbergmann/php-file-iterator/compare/7.0.1...7.0.2
 [7.0.1]: https://github.com/sebastianbergmann/php-file-iterator/compare/7.0.0...7.0.1
 [7.0.0]: https://github.com/sebastianbergmann/php-file-iterator/compare/6.0...7.0.0
